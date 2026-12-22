@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+
+      - name: Install dependencies
+        run: |
+          npm ci --prefix server
+          npm ci --prefix client
+
+      - name: Typecheck
+        run: |
+          npm run typecheck --prefix server
+          npm run typecheck --prefix client
+
+      - name: Run automated tests (backend + frontend)
+        run: |
+          npm run test --prefix server
+          npm run test --prefix client
+
+      - name: Production build
+        run: |
+          npm run build --prefix server
+          npm run build --prefix client

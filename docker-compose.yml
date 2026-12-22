@@ -1,0 +1,21 @@
+services:
+  bill-bachao:
+    build: .
+    container_name: bill-bachao-app
+    ports:
+      - "4000:4000"
+    environment:
+      - NODE_ENV=production
+      - PORT=4000
+      - JWT_SECRET=${JWT_SECRET:-replace-with-secure-random-secret-in-production}
+      - CLIENT_ORIGIN=${CLIENT_ORIGIN:-http://localhost:4000}
+      - DB_PATH=/app/data/bill-bachao.db
+      - UPLOAD_DIR=/app/uploads
+    volumes:
+      - bill_bachao_data:/app/data
+      - bill_bachao_uploads:/app/uploads
+    restart: unless-stopped
+
+volumes:
+  bill_bachao_data:
+  bill_bachao_uploads:

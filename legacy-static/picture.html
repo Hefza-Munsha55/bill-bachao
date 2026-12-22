@@ -1,0 +1,31 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Picture se Bill</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="navbar">
+  <div class="logo">⚡ Bill Bachao <small>MADE IN GUJRANWALA</small></div>
+  <div class="nav">
+    <a href="home.html">Dashboard</a>
+    <a href="picture.html" class="active">Picture se Bill</a>
+    <a href="calculator.html">Solar Calculator</a>
+    <a href="plates.html">Plates Price</a>
+    <a href="features.html">Features</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="hamb">☰</div>
+</div>
+<div class="wrap"><h2>Upload your meter & predict the bill</h2><p style="color:#9ca3af">Upload a photo of your meter or enter readings manually. We use exact WAPDA slab rates.</p>
+<div class="grid2" style="margin-top:20px">
+<div class="glass"><h4>Picture to Bill (OCR)</h4><div style="border:1.5px dashed rgba(255,255,255,0.2);border-radius:12px;padding:30px;text-align:center;margin-top:12px"><p>📤 Click or drop a meter photo</p><small style="color:#9ca3af">JPG / PNG - we auto-read</small><br><br><input type="file" id="pic"><div id="ocrResult" style="margin-top:10px;color:#facc15"></div></div></div>
+<div class="glass"><h4>Manual Meter Reading</h4><label>Yesterday's reading</label><input id="yest" placeholder="e.g. 12000"><label>Today's reading</label><input id="today" placeholder="e.g. 12018"><button class="btn-y" style="width:100%" onclick="manualBill()">Calculate Bill</button><div id="billRes" style="margin-top:14px"></div></div>
+</div></div>
+<script src="script.js"></script>
+<script>
+function manualBill(){
+ let y=parseFloat(document.getElementById('yest').value)||0, t=parseFloat(document.getElementById('today').value)||0;
+ let units=t-y; let bill=calcBill(units);
+ document.getElementById('billRes').innerHTML=`<div class=glass>Units: <b>${units}</b><br>Bill: <b>Rs ${bill}</b><br>Slab: ${units>300?'<span style=color:#ff6b6b>Overuse 48/unit</span>':'Safe'}<br><br><button class=btn-g onclick="waQuote(${units},${bill})">WhatsApp Quotation</button></div>`;
+}
+document.getElementById('pic')?.addEventListener('change',e=>{
+ let file=e.target.files[0]; if(!file) return;
+ document.getElementById('ocrResult').innerText='Photo uploaded: '+file.name+' (Demo: OCR will read in full app)';
+});
+</script>
+</body></html>

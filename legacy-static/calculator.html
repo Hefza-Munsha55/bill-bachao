@@ -1,0 +1,26 @@
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Solar Calculator</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="navbar">
+  <div class="logo">⚡ Bill Bachao <small>MADE IN GUJRANWALA</small></div>
+  <div class="nav">
+    <a href="home.html">Dashboard</a>
+    <a href="picture.html">Picture se Bill</a>
+    <a href="calculator.html" class="active">Solar Calculator</a>
+    <a href="plates.html">Plates Price</a>
+    <a href="features.html">Features</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="hamb">☰</div>
+</div>
+<div class="wrap"><span class="badge">SOLAR SOLUTION</span><h2>Solar Calculator</h2><p style="color:#9ca3af">Based on Gujranwala sunlight: 1 kW ≈ 120 units/month. Enter your monthly units to size the system.</p>
+<div class="grid2" style="margin-top:20px">
+<div class="glass"><h4>Your Usage</h4><label>Monthly units (kWh)</label><input id="units" type="number" placeholder="e.g. 600"><button class="btn-y" style="width:100%" onclick="doCalc()">Calculate Solar System</button><p style="margin-top:10px;font-size:11px;color:#9ca3af;background:rgba(250,204,21,0.1);padding:8px;border-radius:8px">Example: 600 units → 5 kW system. Formula: units ÷ 120 = kW size.</p><div id="out" style="margin-top:14px"></div></div>
+<div class="glass"><h4>How it's calculated</h4><p style="font-size:13px;color:#9ca3af;margin-top:10px">SYSTEM SIZE: units ÷ 120<br>PLATES COUNT: kW × 1000 ÷ 585W<br>TOTAL COST: Rs 180,000 per kW<br>SPACE: 20 sqft per plate<br>CO2: Trees-equivalent saved</p><br><p style="font-size:12px">ROI: Cost ÷ (Monthly saving × 12) = Years</p></div>
+</div></div>
+<script src="script.js"></script>
+<script>
+function doCalc(){
+ let u=document.getElementById('units').value; let r=calcSolar(u);
+ document.getElementById('out').innerHTML=`<div class=glass><b>${r.kw} kW System</b><br>Plates: ${r.plates} × 585W<br>Cost: Rs ${r.cost.toLocaleString()}<br>Monthly Saving: Rs ${r.save.toLocaleString()}<br>Space: ${r.sqft} sqft<br>Trees saved/year: ${r.trees} 🌳<br>ROI: ${(r.cost/(r.save*12)).toFixed(1)} years<br><br><button class=btn-g onclick="waQuote(${u},${r.cost})">Get WhatsApp Quotation</button></div>`;
+}
+</script>
+</body></html>

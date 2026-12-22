@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: bill-bachao-app
+    runtime: docker
+    # Persistent disk requires a Starter (paid) plan on Render.
+    # For a quick free-tier demo, remove the `disk` block below.
+    plan: starter
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 4000
+      - key: JWT_SECRET
+        generateValue: true
+      - key: DB_PATH
+        value: /app/data/bill-bachao.db
+      - key: UPLOAD_DIR
+        value: /app/data/uploads
+    disk:
+      name: bill-bachao-storage
+      mountPath: /app/data
+      sizeGB: 1
